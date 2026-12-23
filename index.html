@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intaglio: Your Second Memory</title>
+<meta name="description" content="Intaglio keeps your notes, contacts, IDs, bills and receipts on your iPhone, encrypted, and answers questions about them. Small businesses can track client fees and payments, see who owes what, send reminders and export their accounts to a spreadsheet. Split a dinner bill with friends and see who still owes their share. No account, no cloud, no tracking.">
+<meta property="og:title" content="Intaglio: Your Second Memory">
+<meta property="og:description" content="Because you can't remember everything. Save anything by typing, talking or taking a photo. Ask for it later in plain words. Everything stays on your iPhone, encrypted.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F2A44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2A44'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%23F4F6F3' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /*
+    Intaglio is the printing method used for banknotes: the image is cut into a metal plate.
+    The page borrows that world: Prussian-blue ink on cool paper, a guilloche plate behind the
+    hero (the fine looping lines on banknotes), and an engraver's didone for headlines.
+  */
+  :root {
+    --ink: #0F2A44;
+    --ink-soft: #3D5873;
+    --paper: #F4F6F3;
+    --plate: #E3E8E6;
+    --rule: #B9C4C8;
+    --mint: #1F7A63;
+    --white: #FFFFFF;
+    --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --measure: 36rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  a { color: var(--ink); text-underline-offset: 0.18em; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(2rem, 4.2vw, 3rem); max-width: 18ch; }
+  h3 { font-size: 1.35rem; font-weight: 500; }
+  p { margin: 0; }
+  .lede { font-size: 1.2rem; color: var(--ink-soft); max-width: var(--measure); }
+
+  /* ---------- top bar ---------- */
+  .bar { padding-block: 1.25rem; }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .wordmark { font-family: var(--display); font-weight: 700; font-size: 1.6rem; text-decoration: none; letter-spacing: 0.01em; }
+  .bar nav { display: flex; gap: 1.5rem; font-weight: 500; font-size: 0.95rem; }
+  .bar nav a { text-decoration: none; }
+  .bar nav a:hover { text-decoration: underline; }
+
+  /* ---------- hero: the engraved plate ---------- */
+  .hero { position: relative; overflow: hidden; padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 6rem); }
+  .plate {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    color: var(--rule); opacity: 0.55; pointer-events: none;
+  }
+  .plate path { fill: none; stroke: currentColor; stroke-width: 0.6; }
+  @media (prefers-reduced-motion: no-preference) {
+    .plate path { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: engrave 2.4s cubic-bezier(.4,0,.2,1) forwards; animation-delay: var(--d); }
+    @keyframes engrave { to { stroke-dashoffset: 0; } }
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hero h1 {
+    font-size: clamp(2.8rem, 7.4vw, 5.6rem);
+    max-width: 11ch;
+    /* cut into the plate: a light edge under, a dark edge over */
+    text-shadow: 0 1px 0 rgba(255,255,255,0.9), 0 -1px 0 rgba(15,42,68,0.25);
+  }
+  .hero .lede { margin-top: 1.5rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-top: 2rem; }
+  .store {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--ink); color: var(--paper); text-decoration: none;
+    padding: 0.85rem 1.4rem; border-radius: 0.75rem; font-weight: 600;
+  }
+  .store:hover { background: #163a5e; }
+  .store svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
+  .trial { font-size: 0.95rem; color: var(--ink-soft); }
+  .tagline { font-size: 1.25rem; font-weight: 600; color: var(--ink-soft); margin: 0.6rem 0 0; }
+  .plans { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.75rem; }
+  .plans li { display: grid; gap: 0.2rem; }
+  .plans span { color: var(--ink-soft); }
+
+  /* ---------- phone ---------- */
+  .phone {
+    justify-self: center;
+    width: min(19rem, 100%);
+    aspect-ratio: 9 / 19;
+    background: var(--ink);
+    border-radius: 2.6rem;
+    padding: 0.7rem;
+    box-shadow: 0 2px 0 #2a4a6b inset, 0 30px 60px -25px rgba(15,42,68,0.55);
+  }
+  .screen {
+    height: 100%; border-radius: 2rem; background: #F8FAFC; overflow: hidden;
+    display: flex; flex-direction: column; padding: 1.4rem 0.9rem 0.9rem;
+    font-size: 0.8rem; line-height: 1.4;
+  }
+  .screen .app { display: flex; justify-content: space-between; align-items: center; }
+  .screen .app strong { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
+  .screen .me { width: 2rem; height: 2rem; border-radius: 50%; background: #DBEAFE; color: #1D4ED8; display: grid; place-items: center; font-weight: 700; font-size: 0.72rem; }
+  .screen .today { margin-top: 0.8rem; border: 1px solid #DCE5EE; border-radius: 0.8rem; background: #fff; padding: 0.55rem 0.7rem; }
+  .screen .today b { display: block; font-size: 0.82rem; }
+  .screen .today span { color: #1D4ED8; font-weight: 700; margin-right: 0.4rem; }
+  .bubble { margin-top: 0.8rem; align-self: flex-end; background: #DFE8F7; border-radius: 0.9rem; padding: 0.45rem 0.75rem; }
+  .bubble small { display: block; color: #64748B; font-size: 0.68rem; }
+  .answer { margin-top: 0.6rem; background: #fff; border: 1px solid #DCE5EE; border-radius: 0.9rem; padding: 0.6rem 0.75rem; }
+  .answer small { color: #64748B; font-size: 0.68rem; }
+  .answer b { display: block; font-size: 0.9rem; margin: 0.15rem 0 0.25rem; }
+  .answer .call { display: inline-block; margin-top: 0.45rem; border: 1px solid #93C5FD; background: #EFF6FF; color: #1D4ED8; border-radius: 1rem; padding: 0.2rem 0.6rem; font-weight: 600; font-size: 0.72rem; }
+  .composer { margin-top: auto; border: 1px solid #DCE5EE; background: #fff; border-radius: 1.1rem; padding: 0.55rem 0.7rem; color: #94A3B8; }
+  .composer .modes { display: flex; gap: 0.35rem; margin-bottom: 0.45rem; }
+  .composer .modes i { font-style: normal; border: 1px solid #CBD5E1; border-radius: 1rem; padding: 0.12rem 0.55rem; color: #0F172A; font-size: 0.7rem; }
+  .composer .modes i:first-child { background: #0F172A; color: #fff; border-color: #0F172A; }
+  @media (prefers-reduced-motion: no-preference) {
+    .answer { opacity: 0; transform: translateY(6px); animation: arrive 0.5s ease-out 1.6s forwards; }
+    .answer.late { animation-delay: 2.6s; }
+    @keyframes arrive { to { opacity: 1; transform: none; } }
+  }
+
+  /* ---------- sections ---------- */
+  section.block { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  section.block + section.block { border-top: 1px solid var(--rule); }
+  .head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  /* four ways to save: not a sequence, so no numbers */
+  .ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .ways h3 { margin-bottom: 0.5rem; }
+  .ways p { color: var(--ink-soft); font-size: 1rem; }
+  .ways .glyph { font-family: var(--display); font-size: 2.6rem; line-height: 1; margin-bottom: 0.9rem; color: var(--ink); }
+
+  /* ask: a ledger of real questions and what comes back */
+  .ledger { display: grid; gap: 0; max-width: 52rem; }
+  .ledger div { display: grid; grid-template-columns: minmax(11rem, 0.8fr) 1.2fr; gap: 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .ledger div:first-child { border-top: 1px solid var(--rule); }
+  .ledger q { font-family: var(--display); font-size: 1.3rem; quotes: "\201C" "\201D"; }
+  .ledger span { color: var(--ink-soft); }
+  .subhead { margin: 2.5rem 0 1rem; }
+  .note { margin-top: 1.5rem; color: var(--ink-soft); font-size: 0.98rem; max-width: var(--measure); }
+
+  /* recognized documents: a two-column list, plain */
+  .docs { columns: 2 18rem; column-gap: 3rem; max-width: 60rem; padding: 0; margin: 0; list-style: none; }
+  .docs li { break-inside: avoid; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  .docs b { display: block; font-weight: 600; }
+  .docs span { color: var(--ink-soft); font-size: 0.98rem; }
+
+  /* privacy: printed on the plate */
+  .vault { background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
+  .vault .plate { color: #2f5274; opacity: 0.6; }
+  .vault .wrap { position: relative; }
+  .vault h2 { color: var(--paper); }
+  .vault .lede { color: #C9D6E2; }
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 3rem; margin-top: 2.5rem; max-width: 60rem; }
+  .facts div { padding: 1.1rem 0; border-top: 1px solid #355675; }
+  .facts b { display: flex; gap: 0.6rem; align-items: baseline; font-size: 1.05rem; }
+  .facts b::before { content: ""; flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #5FC3A6; transform: translateY(-0.1rem); }
+  .facts p { color: #C9D6E2; font-size: 0.98rem; margin-top: 0.3rem; padding-left: 1.15rem; }
+  .vault a { color: var(--paper); }
+
+  /* household + pricing side by side */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+  .pair p + p { margin-top: 1rem; }
+  .pair p { color: var(--ink-soft); }
+  .price { font-family: var(--display); font-size: clamp(3rem, 6vw, 4.2rem); line-height: 1; margin: 1.2rem 0 0.4rem; }
+  .price small { font-family: var(--body); font-size: 1rem; color: var(--ink-soft); font-weight: 500; }
+
+  /* faq */
+  .faq { max-width: 48rem; }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq details:first-of-type { border-top: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; font-weight: 600; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 0.2rem; top: 0.85rem; font-family: var(--display); font-size: 1.6rem; line-height: 1; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { padding-bottom: 1.2rem; color: var(--ink-soft); max-width: var(--measure); }
+
+  footer { padding-block: 3rem; border-top: 1px solid var(--rule); font-size: 0.95rem; color: var(--ink-soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .pair { grid-template-columns: 1fr; }
+    .phone { width: min(16.5rem, 80%); }
+    .ways { grid-template-columns: 1fr 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    .ledger div { grid-template-columns: 1fr; gap: 0.25rem; }
+    .bar nav { display: none; }
+  }
+  @media (max-width: 480px) {
+    .ways { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="Intaglio home">Intaglio</a>
+    <nav aria-label="Sections">
+      <a href="#save">Save</a>
+      <a href="#ask">Ask</a>
+      <a href="#business">Business</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+      <a href="#support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="plate" data-guilloche="hero" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">Your second memory.</h1>
+        <p class="tagline">Because you can't remember everything.</p>
+        <p class="lede">Save a phone number, a door code, a receipt or a driver's license by typing, talking or taking a photo. Later, just ask. Intaglio finds it in a second, and your notes stay on your phone.</p>
+        <div class="cta">
+          <a class="store" href="#" data-app-store-link>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+            Download on the App Store
+          </a>
+          <span class="trial">Free download. Free for 30 days, no payment details needed.</span>
+        </div>
+      </div>
+
+      <div class="phone" role="img" aria-label="Intaglio on an iPhone: someone asks for the plumber and gets Mike's number with a Call button.">
+        <div class="screen" aria-hidden="true">
+          <div class="app"><strong>Intaglio</strong><span class="me">SM</span></div>
+          <div class="today"><b>Today, Thu Dec 10</b><span>4:30 PM</span>Dentist, Dr Miller</div>
+          <div class="bubble"><small>You</small>plumber</div>
+          <div class="answer">
+            <small>From your notes</small>
+            <b>Mike, plumber</b>
+            817-555-0199<br>Fixed the kitchen sink leak in March.
+            <div><span class="call">Call</span></div>
+          </div>
+          <div class="bubble"><small>You</small>wifi password</div>
+          <div class="answer late">
+            <small>From your notes</small>
+            <b>Home Wi-Fi</b>
+            Network: HomeNet5G<br>Password: Hunter2!
+          </div>
+          <div class="composer">
+            <div class="modes"><i>Ask</i><i>Save note</i></div>
+            Ask anything about your notes
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="save" aria-labelledby="save-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="save-title">Save it however is quickest.</h2>
+        <p class="lede">No folders to choose and no forms to fill. Intaglio works out what you saved and files it for you.</p>
+      </div>
+      <div class="ways">
+        <div>
+          <div class="glyph" aria-hidden="true">Aa</div>
+          <h3>Type it</h3>
+          <p>"Garage code 4821." "Mike plumber 817-555-0199." One line is enough.</p>
+        </div>
+        <div>
+          <div class="glyph" aria-hidden="true">&#8776;</div>
+          <h3>Say it</h3>
+          <p>Tap the mic once, speak, and it's saved. On supported iPhones, your voice is turned into text on the phone itself.</p>
+        </div>
+        <div>
+          <div class="glyph" aria-hidden="true">&#9635;</div>
+          <h3>Photograph it</h3>
+          <p>Business cards, bills, receipts, IDs and flyers. Take a photo and the text is read and laid out neatly.</p>
+        </div>
+        <div>
+          <div class="glyph" aria-hidden="true">&#8599;</div>
+          <h3>Share it in</h3>
+          <p>Send a photo from WhatsApp, a PDF from Mail or a note from Apple Notes straight to Intaglio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ask" aria-labelledby="ask-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="ask-title">Ask the way you'd ask a person.</h2>
+        <p class="lede">Misspell it, use a different word, or just say the first thing that comes to mind. Intaglio still finds it.</p>
+      </div>
+      <div class="ledger">
+        <div><q>electrician</q><span>Finds the electrical contractor you saved as "John, wiring and panels".</span></div>
+        <div><q>driving license number</q><span>Shows your license number, expiry date and class from the photo you took.</span></div>
+        <div><q>wifi password</q><span>Shows your home network's name and password.</span></div>
+        <div><q>Costco receipt</q><span>Total, date, items, savings and the card used, with only its last four digits.</span></div>
+        <div><q>what's on today</q><span>Today's appointments and bills from your notes and your iPhone calendar.</span></div>
+        <div><q>Steven</q><span>Finds "Stephen" even though the spelling is different.</span></div>
+        <div><q>Is my dishwasher still under warranty?</q><span>Shows the warranty you scanned, with the store, serial number and the day coverage ends.</span></div>
+        <div><q>When is Max's rabies shot due?</q><span>Reads the vet's vaccination record and gives the next due date.</span></div>
+        <div><q>What did I earn from Acme in 2026?</q><span>Answers from the W-2 or 1099 you photographed.</span></div>
+      </div>
+      <p class="note">If your notes don't have the answer, Intaglio says so. It never guesses or fills the gap from the internet.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="docs-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="docs-title">It knows what it's looking at.</h2>
+        <p class="lede">Photograph or share any of these and Intaglio pulls out the details that matter, in the right fields.</p>
+      </div>
+      <ul class="docs">
+        <li><b>Driver's license, passport, SSN</b><span>Number, name, dates and class. Also Aadhaar, PAN, OCI, green card and visa.</span></li>
+        <li><b>Bills and property tax</b><span>Provider, amount, due date and account, with a monthly or yearly calendar reminder.</span></li>
+        <li><b>Store receipts</b><span>Store, date, items, discounts, tax, total and the card's last four digits.</span></li>
+        <li><b>Business cards and contacts</b><span>Name, company, phones, email and address, ready to call or message.</span></li>
+        <li><b>Restaurants and menus</b><span>Cuisine, phone, address, today's deals and dishes.</span></li>
+        <li><b>Insurance and car registration</b><span>Policy and member numbers, plate and renewal dates.</span></li>
+        <li><b>Logins, Wi-Fi and door codes</b><span>Kept hidden in lists until you open the note.</span></li>
+        <li><b>Appointments, tickets and boarding passes</b><span>Dentist, doctor, vet or salon cards, concert tickets and flights, saved as calendar events with a reminder before.</span></li>
+        <li><b>Prescriptions</b><span>Pharmacy labels and doctors' prescriptions: each medicine, when to take it in plain words, the next refill and when to renew. Calendar reminders never name the medicine.</span></li>
+        <li><b>Medical bills and insurance statements</b><span>What was billed, what insurance paid and what you owe, with a warning when the bill asks for more than your insurer says.</span></li>
+        <li><b>Warranties and vaccination records</b><span>Product, serial number and when coverage ends; each vaccine and when the next dose is due, for children and pets.</span></li>
+        <li><b>Leases, loans and subscriptions</b><span>Rent, mortgage and Netflix-style renewals become monthly reminders, plus the lease end and free-trial end.</span></li>
+        <li><b>Invoices, trips, pay stubs and tax forms</b><span>Vendor invoices go into the spreadsheet export; trips keep the distance and purpose; W-2s and 1099s answer "What did I earn from Acme?"</span></li>
+        <li><b>School papers and recipes</b><span>Permission slips with their return date, report cards and lunch balances; recipes with ingredients you can ask for.</span></li>
+        <li><b>Birth and marriage certificates, emergency info</b><span>Kept private and never shown in Spotlight. Your blood type and allergies are one question away.</span></li>
+        <li><b>Games and matches</b><span>Saved as events, with one tap to add them to your calendar.</span></li>
+        <li><b>Prescriptions and memberships</b><span>The medicine and pharmacy details, or the program and your member number.</span></li>
+        <li><b>Long documents</b><span>A syllabus or a letter is kept whole, with a short summary when you ask about it.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="business" aria-labelledby="business-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="business-title">Run a small business without accounting software.</h2>
+        <p class="lede">For tutors, teachers, coaches and anyone whose classes and appointments are booked by text and paid in cash, Zelle or Venmo. Say it the way you'd say it, and Intaglio keeps the books.</p>
+      </div>
+      <div class="ledger">
+        <div><q>Emma: $80 a month for piano, due on the 5th</q><span>Sets Emma's fee. Per-class and weekly fees work too: "Charge Jack $25 per class".</span></div>
+        <div><q>Olivia paid 80 cash for December</q><span>Records the payment, then offers to text Olivia a thank-you as her receipt.</span></div>
+        <div><q>Who owes me?</q><span>Everyone with a balance, how many months behind, and when they last paid. Tap Remind and a polite text is ready in Messages; you just tap Send.</span></div>
+        <div><q>How much did I collect this month?</q><span>This month's and last month's totals, and the latest payments.</span></div>
+        <div><q>Invoice to Mrs Smith $300 for March lessons due 4/15</q><span>Mrs Smith shows in "Who owes me" until she pays. Vendor invoices you scan get a pay reminder and count as expenses.</span></div>
+        <div><q>Drove 42 miles round trip to Costco for business supplies</q><span>The trip is saved with its distance, place, purpose and date. Ask "Trips this year" for the total.</span></div>
+        <div><q>Export accounts to spreadsheet</q><span>Client payments, orders, store receipts and vendor invoices for the month or year, one row each, with income, expenses and net.</span></div>
+      </div>
+      <h3 class="subhead">And when dinner with friends ends in "I'll pay you back"</h3>
+      <div class="ledger">
+        <div><q>Dinner at Olive Garden $120 split 4 ways with Jack, Emma and Olivia</q><span>Each friend owes $30. Tips work in dollars or percent. Scan a restaurant receipt and Intaglio offers to split it for you.</span></div>
+        <div><q>Jack paid me back $30</q><span>Jack's share is settled, and a quick thanks is ready to send. Friends paying you back is never counted as business income.</span></div>
+        <div><q>Who do I owe?</q><span>The other side: "Emma paid $90 for dinner, split 3 ways with me and Jack" means you owe Emma $30 until you say "Paid Emma back".</span></div>
+      </div>
+      <p class="note">Share a booking text to Intaglio and it can go on your calendar in one tap, and the Today card shows every class from your notes and calendars. Client names, numbers and payments stay encrypted on your phone; nothing goes to a cloud accounting service.</p>
+    </div>
+  </section>
+
+  <section class="block vault" id="privacy" aria-labelledby="privacy-title">
+    <svg class="plate" data-guilloche="vault" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="wrap">
+      <div class="head">
+        <h2 id="privacy-title">Private because your notes stay on your phone.</h2>
+        <p class="lede">There is no Intaglio account and no Intaglio server. We couldn't read your notes if we wanted to. They leave your iPhone only when you share them, or when you use a feature such as Siri that sends something to Apple.</p>
+      </div>
+      <div class="facts">
+        <div><b>Encrypted on your iPhone</b><p>Your notes live in an encrypted database. The key is kept in the iPhone's secure keychain.</p></div>
+        <div><b>Opens with Face ID</b><p>Or your passcode. It locks again a minute after you leave, and the app switcher shows a cover, not your notes.</p></div>
+        <div><b>Everything runs on the phone</b><p>Reading photos, searching and answering all happen on your iPhone, using Apple Intelligence where available. Your notes are never sent to an AI service.</p></div>
+        <div><b>Sensitive details kept small</b><p>Card numbers keep only the last four digits. Passwords and ID numbers stay hidden in lists.</p></div>
+        <div><b>No ads, no tracking, nothing sold</b><p>A few services get technical or purchase details, such as your device type, so the app can work. Your notes are never part of that. The privacy policy lists every one.</p></div>
+        <div><b>Works offline</b><p>After the one-time model download, saving and asking work with no internet at all.</p></div>
+        <div><b>Siri only if you want it</b><p>Siri and Spotlight are off until you turn them on. Siri requests are handled by Apple and may be processed on Apple's servers. Passwords, codes and ID numbers are never shared with Siri, and health, tax, pay and family records appear in Spotlight only by their kind, never with a name or amount.</p></div>
+      </div>
+      <p class="note" style="color:#C9D6E2">Read the full <a href="privacy.html">privacy policy</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="pricing" aria-labelledby="household-title">
+    <div class="wrap pair">
+      <div>
+        <h2 id="household-title">Share with your household, not the internet.</h2>
+        <p class="lede" style="margin-top:1rem">Mark the notes your family needs, like the Wi-Fi password, the pediatrician or the plumber, as Household.</p>
+        <p style="margin-top:1rem">Send them to another iPhone by AirDrop, with no internet needed. Only Household notes are ever shared. Everything else stays private on your phone, and sharing again updates what they have instead of making copies.</p>
+      </div>
+      <div>
+        <h2>Two plans. Pick what fits.</h2>
+        <p class="price">30 days free <small>no payment details</small></p>
+        <p>Intaglio is a free download with every feature open for your first 30 days. You don't enter any payment details to start. After that, pick a plan through the App Store:</p>
+        <ul class="plans">
+          <li><b>Notes + Tools: $4.99 a month or $39.99 a year</b><span>Notes, contacts, bills, health, IDs, warranties, reminders, family schedules, payments, and any 2 tools.</span></li>
+          <li><b>Business: $12.99 a month or $99.99 a year</b><span>Everything in Notes + Tools, plus orders, jobs, sessions, invoices, dues, profit and unlimited tools.</span></li>
+        </ul>
+        <p>Both include Household sharing, and Family Sharing is on, so your family can use it too.</p>
+        <p>Cancel any time in your iPhone's Settings; your notes stay on your phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="head"><h2 id="faq-title">Questions people ask</h2></div>
+      <div class="faq">
+        <details>
+          <summary>Do I need an account or an internet connection?</summary>
+          <p>No account. On iPhone 15 Pro and newer with Apple Intelligence on, Apple's built-in on-device model words the answers. On other iPhones, the answer is the line from your own note, with the number, amount or date first. The app downloads a search model once, about 84 MB. After that, saving, searching and asking all work offline. The free month works fully offline; after that, the plan check needs a connection now and then.</p>
+        </details>
+        <details>
+          <summary>What happens to my notes if I get a new iPhone?</summary>
+          <p>Make a backup in Intaglio first. It's one file, locked with a password you choose, holding your notes and their photos. Save it to Files or iCloud Drive, then restore it in Intaglio on the new phone. Keep the password safe: nobody can recover it, including us.</p>
+        </details>
+        <details>
+          <summary>Can you see my notes?</summary>
+          <p>No. There is no Intaglio server. Your notes are encrypted on your phone and are never sent to us or to any AI service.</p>
+        </details>
+        <details>
+          <summary>Can I use it for my small business?</summary>
+          <p>Yes, if you run classes, lessons or appointments and get paid directly. Save each client's fee once, record payments as they come in, ask "Who owes me?" for balances with one-tap reminder texts, and export your accounts to a spreadsheet. You can also note invoices you send, scan vendor invoices and log business mileage. It's a simple record of money in and out, not full accounting software: there's no payroll, bank feeds or tax filing.</p>
+        </details>
+        <details>
+          <summary>Which documents does it understand?</summary>
+          <p>IDs, insurance and bank cards, bills, receipts, property tax, prescriptions, memberships, logins and Wi-Fi, plus warranties, appointment cards, medical bills and insurance statements, vaccination records, leases, boarding passes and tickets, invoices and estimates, tax forms (W-2, 1099, 1098), school notices and report cards, pay stubs, loan and mortgage statements, subscriptions, recipes, birth and marriage certificates, and emergency medical info. Anything else is still saved and searchable as you wrote it, and you can add your own templates.</p>
+        </details>
+        <details>
+          <summary>Will it catch a medical bill that's wrong?</summary>
+          <p>Save the bill and your insurer's Explanation of Benefits for the same visit. If the bill asks for more than the insurer says you owe, Intaglio tells you, so you can call the provider before you pay.</p>
+        </details>
+        <details>
+          <summary>Does it work with Siri?</summary>
+          <p>Yes, if you want it to. Say "Hey Siri, ask Intaglio" or "save a note in Intaglio", and turn on Siri &amp; Spotlight in the app to find notes by title from anywhere. It's off until you turn it on, because Apple may process Siri requests, and the note titles Siri can search, on its servers. Passwords, codes, ID and card numbers are never shared, and Intaglio still asks for Face ID before showing a note.</p>
+        </details>
+        <details>
+          <summary>Can I bring in my notes from Apple Notes?</summary>
+          <p>Yes. Share a single note from Notes to Intaglio, or set up the included shortcut once to send all or selected notes. Running it again skips notes you've already imported.</p>
+        </details>
+        <details>
+          <summary>What if it puts a note in the wrong category?</summary>
+          <p>Open the note in Notes (top of the home screen) and tap Change category. You can also edit the text, add it to your calendar, or delete it there.</p>
+        </details>
+        <details>
+          <summary>Do I need to enter payment details for the free trial?</summary>
+          <p>No. Download it and use everything for 30 days without signing up or adding a card. When the 30 days are up, Intaglio asks you to choose a plan. Deleting and reinstalling the app doesn't start a new free month.</p>
+        </details>
+        <details>
+          <summary>Which iPhones does it work on?</summary>
+          <p>iPhones and iPads with iOS or iPadOS 16.4 or later. On iPhone 15 Pro and newer with Apple Intelligence on, Apple's on-device model words the answers. On others, you see the line from your own note. Either way, your notes stay on your phone.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="support" aria-labelledby="support-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="support-title">Need a hand?</h2>
+        <p class="lede">Email us and tell us what you were trying to do. Please don't send passwords, ID numbers or screenshots of private notes.</p>
+      </div>
+      <p><a class="store" href="mailto:help@intaglioapp.com" data-support-link>Email help@intaglioapp.com</a></p>
+      <p class="note">In the app, tap <b>?</b> at the top for step-by-step help. To cancel a plan, open Settings on your iPhone, tap your name, then Subscriptions. For a refund, ask Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+      <p class="note">Intaglio is made by Kaushik Rabha.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span data-year>2026</span> Kaushik Rabha</span>
+    <nav aria-label="Legal and support">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
+      <a href="#support">Support</a>
+      <a href="#" data-app-store-link>App Store</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // ---- Fill these in before publishing ----
+  const LINKS = {
+    appStore: "",                       // e.g. https://apps.apple.com/app/idXXXXXXXXXX
+    support: "help@intaglioapp.com",     // your support email
+  };
+  // ------------------------------------------
+  document.querySelectorAll("[data-app-store-link]").forEach((a) => {
+    if (LINKS.appStore) a.href = LINKS.appStore;
+    else {
+      // Not in the store yet: say so, and don't look like a link that works.
+      a.removeAttribute("href");
+      a.lastChild.textContent = a.classList.contains("store") ? " Coming soon to the App Store" : "App Store: coming soon";
+    }
+  });
+  document.querySelectorAll("[data-support-link]").forEach((a) => { a.href = `mailto:${LINKS.support}`; });
+  document.querySelectorAll("[data-year]").forEach((s) => { s.textContent = new Date().getFullYear(); });
+
+  // Guilloche: the looping security lines engraved on banknotes, drawn once.
+  function guilloche(svg, { rings, cx, cy, petals, scale }) {
+    const NS = "http://www.w3.org/2000/svg";
+    const w = 1200, h = 800;
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    for (let r = 0; r < rings; r += 1) {
+      const R = scale * (0.45 + r * 0.055);
+      const amp = scale * 0.06 * (1 + (r % 3) * 0.35);
+      let d = "";
+      for (let i = 0; i <= 720; i += 1) {
+        const t = (i / 720) * Math.PI * 2;
+        const rr = R + amp * Math.sin(petals * t + r * 0.45) + amp * 0.4 * Math.cos((petals + 3) * t);
+        const x = cx + rr * Math.cos(t);
+        const y = cy + rr * 0.78 * Math.sin(t);
+        d += `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
+      }
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d + "Z");
+      svg.appendChild(p);
+      const len = Math.ceil(p.getTotalLength ? p.getTotalLength() : 4000);
+      p.style.setProperty("--len", len);
+      p.style.setProperty("--d", `${(r * 0.07).toFixed(2)}s`);
+    }
+  }
+  const hero = document.querySelector('[data-guilloche="hero"]');
+  if (hero) guilloche(hero, { rings: 14, cx: 930, cy: 380, petals: 11, scale: 520 });
+  const vault = document.querySelector('[data-guilloche="vault"]');
+  if (vault) guilloche(vault, { rings: 10, cx: 1080, cy: 640, petals: 17, scale: 560 });
+</script>
+</body>
+</html>
