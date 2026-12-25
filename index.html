@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Intaglio: One App. Your Entire World.</title>
-<meta name="description" content="Organize home. Simplify family. Manage business. Intaglio is a private life management app for iPhone: family schedules, bills, medications, warranties, birthdays, orders, clients and payments, all in one place.">
+<title>Intaglio: Family Organizer and Trip Planner App for iPhone</title>
+<meta name="description" content="Organize home. Simplify family. Manage business. Intaglio is a private life management app for iPhone: trip planning, family schedules, bills, medications, warranties, orders, clients and payments, all in one place.">
 <meta property="og:title" content="Intaglio: One App. Your Entire World.">
-<meta property="og:description" content="Organize home. Simplify family. Manage business. Intaglio is a private life management app for iPhone: family schedules, bills, medications, warranties, birthdays, orders, clients and payments, all in one place.">
+<meta property="og:description" content="Organize home. Simplify family. Manage business. Intaglio is a private life management app for iPhone: trip planning, family schedules, bills, medications, warranties, orders, clients and payments, all in one place.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://intaglioapp.com/">
+<link rel="canonical" href="https://intaglioapp.com/">
 <meta name="theme-color" content="#0F2A44">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2A44'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%23F4F6F3' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +60,7 @@
   .bar { padding-block: 1.25rem; }
   .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .wordmark { font-family: var(--display); font-weight: 700; font-size: 1.6rem; text-decoration: none; letter-spacing: 0.01em; }
-  .bar nav { display: flex; gap: 1.5rem; font-weight: 500; font-size: 0.95rem; }
+  .bar nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem 1.5rem; font-weight: 500; font-size: 0.95rem; }
   .bar nav a { text-decoration: none; }
   .bar nav a:hover { text-decoration: underline; }
 
@@ -173,6 +175,12 @@
   .shots figure + figure figcaption { color: var(--mint); }
   .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 0.75rem; background: var(--white); }
 
+  /* trip planning */
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; align-items: start; }
+  .trio p { margin: 0.5rem 0 1.2rem; color: var(--ink-soft); }
+  .trio img, .stage img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 0.75rem; background: var(--white); }
+  .more { margin-top: 2.5rem; font-weight: 600; }
+
   .closing h2 { max-width: 22ch; }
   .closing .lede { margin-top: 1rem; }
 
@@ -220,7 +228,8 @@
     .hero .wrap, .pair { grid-template-columns: 1fr; }
     .phone { width: min(18rem, 90%); }
     .ways { grid-template-columns: 1fr 1fr; }
-    .three, .turns { grid-template-columns: 1fr; }
+    .three, .turns, .trio { grid-template-columns: 1fr; }
+    .trio img { max-width: 26rem; }
     .facts { grid-template-columns: 1fr; }
     .ledger div { grid-template-columns: 1fr; gap: 0.25rem; }
     .bar nav { display: none; }
@@ -237,6 +246,7 @@
     <a class="wordmark" href="#top" aria-label="Intaglio home">Intaglio</a>
     <nav aria-label="Sections">
       <a href="#everyday">Home and family</a>
+      <a href="#trips">Trip planning</a>
       <a href="#examples">Examples</a>
       <a href="#business">Business</a>
       <a href="#privacy">Privacy</a>
@@ -254,7 +264,7 @@
       <div>
         <h1 id="hero-title"><span>One App.</span> <span>Your Entire World.</span></h1>
         <p class="tagline">Organize Home. Simplify Family. Manage Business.</p>
-        <p class="lede">Life gets busy. Kids' activities, bills, medications, birthdays, warranties, and maybe a business you run from home. Intaglio is the life management app that brings it all together in one place, private on your iPhone.</p>
+        <p class="lede">Life gets busy. Kids' activities, bills, medications, birthdays, family trips, and maybe a business you run from home. Intaglio is the life management app that brings it all together in one place, private on your iPhone.</p>
         <div class="cta">
           <a class="store" href="#" data-app-store-link>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
@@ -316,6 +326,21 @@
     </div>
   </section>
 
+  <section class="block" id="trips" aria-labelledby="trips-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="trips-title">Trip planning, from the first stop to the last split bill.</h2>
+        <p class="lede">Type your road trip the way you'd text it. Intaglio turns it into a day-by-day itinerary, with cars, packing and shared costs on one page.</p>
+      </div>
+      <div class="trio">
+        <div><h3>Check the route</h3><p>Apple Maps looks up each address and drive time, and Intaglio points out a stop that's too tight.</p><img src="img/trip-check.jpg" width="640" height="1027" loading="lazy" alt="A road trip being checked: one address has a typo and one stop has no address, each with a button to fix it"></div>
+        <div><h3>See the whole trip</h3><p>Who rides in which car, every stop, and the drive in between.</p><img src="img/trip-page.jpg" width="640" height="1027" loading="lazy" alt="The trip page in Intaglio: a Santa Fe road trip with 5 people, 2 cars and 16 stops"></div>
+        <div><h3>Pack and split costs</h3><p>Tick things off as you pack. Add the gas and the lunch, and see who owes whom.</p><img src="img/trip-costs.jpg" width="640" height="1027" loading="lazy" alt="A packing list with two things ticked, and shared costs showing Megan Parker owes you $12"></div>
+      </div>
+      <p class="more"><a href="trip-planner.html">See how the trip planner works</a></p>
+    </div>
+  </section>
+
   <section class="block" id="examples" aria-labelledby="examples-title">
     <div class="wrap">
       <div class="head">
@@ -341,7 +366,7 @@
         </article>
         <article class="turn">
           <h3>A list of stops becomes a trip plan</h3>
-          <p>Write it day by day in the Notepad. Each stop gets its time and address, ready to share with everyone coming.</p>
+          <p>Write it day by day in the Notepad. Each stop gets its time and address, ready to share with everyone coming. <a href="trip-planner.html">More on trip planning</a></p>
           <div class="shots">
             <figure><figcaption>Before</figcaption><img src="img/trip-before.jpg" width="480" height="561" loading="lazy" alt="A road trip typed as a list, with times and addresses under each day"></figure>
             <figure><figcaption>In Intaglio</figcaption><img src="img/trip-after.jpg" width="480" height="461" loading="lazy" alt="The same trip as a schedule of 16 stops"></figure>
@@ -466,7 +491,7 @@
         <div><q>Rose Davis ordered 6 lavender candles for Saturday, $108</q><span>Becomes an order with its own number. Tap Ready, Delivered and Paid as you go.</span></div>
         <div><q>Emma: $80 a month for piano, due on the 5th</q><span>Sets Emma's fee. Per-class and weekly fees work too: "Charge Jack $25 per class".</span></div>
         <div><q>Olivia paid 80 cash for December</q><span>Records the payment, then offers to text Olivia a thank-you as her receipt.</span></div>
-        <div><q>Who owes me?</q><span>Everyone with a balance, how many months behind, and when they last paid. Tap Remind and a polite text is ready in Messages; you just tap Send.</span></div>
+        <div><q>Who owes me?</q><span>Everyone with a balance, how many months behind, and when they last paid. Tap Remind or WhatsApp and a polite message is ready; you just tap Send.</span></div>
         <div><q>How much did I collect this month?</q><span>This month's and last month's totals, and the latest payments.</span></div>
         <div><q>Invoice to Mrs Smith $300 for March lessons due 4/15</q><span>Mrs Smith shows in "Who owes me" until she pays. Vendor invoices you scan get a pay reminder and count as expenses.</span></div>
         <div><q>Drove 42 miles round trip to Costco for business supplies</q><span>The trip is saved with its distance, place, purpose and date. Ask "Trips this year" for the total.</span></div>
@@ -514,7 +539,7 @@
         <p class="price">30 days free <small>no payment details</small></p>
         <p>Intaglio is a free download with every feature open for your first 30 days. You don't enter any payment details to start. After that, pick a plan through the App Store:</p>
         <ul class="plans">
-          <li><b>Notes + Tools: $4.99 a month or $39.99 a year</b><span>Notes, contacts, bills, health, IDs, warranties, reminders, family schedules, payments, and any 2 tools.</span></li>
+          <li><b>Notes + Tools: $4.99 a month or $39.99 a year</b><span>Notes, contacts, bills, health, IDs, warranties, reminders, family schedules, trip planning, payments, and any 2 tools.</span></li>
           <li><b>Business: $12.99 a month or $99.99 a year</b><span>Everything in Notes + Tools, plus orders, jobs, sessions, invoices, dues, profit and unlimited tools.</span></li>
         </ul>
         <p>Both include Household sharing, and Family Sharing is on, so your family can use it too.</p>
@@ -542,6 +567,10 @@
         <details>
           <summary>Can I use it for my small business?</summary>
           <p>Yes. It handles orders, jobs, classes and appointments, and it sends invoices. Save each client's fee once, record payments as they come in, ask "Who owes me?" for balances with one-tap reminder texts, and export your accounts to a spreadsheet. You can also scan vendor invoices, log business mileage and build a tool of your own, such as one for your stock. It's a simple record of money in and out, not full accounting software: there's no payroll, bank feeds or tax filing.</p>
+        </details>
+        <details>
+          <summary>Can I plan a trip with it?</summary>
+          <p>Yes. Type the stops under each day and Intaglio makes the itinerary. The <a href="trip-planner.html">trip planner</a> checks addresses and drive times with Apple Maps, keeps who rides in which car, your packing list and shared costs, and sends the plan by text, WhatsApp or email. Checking the route needs internet. It doesn't book hotels or suggest places to visit.</p>
         </details>
         <details>
           <summary>Which documents does it understand?</summary>
@@ -603,6 +632,7 @@
   <div class="wrap">
     <span>&copy; <span data-year>2026</span> Kaushik Rabha</span>
     <nav aria-label="Legal and support">
+      <a href="trip-planner.html">Trip planner</a>
       <a href="privacy.html">Privacy policy</a>
       <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
       <a href="#support">Support</a>
