@@ -185,6 +185,7 @@
   .ledger q.plain::before, .ledger q.plain::after { content: none; }
   .turn.side p { margin: 0.5rem 0 1.2rem; color: var(--ink-soft); }
   .turn.wide { grid-column: 1 / -1; }
+  .steps { margin-top: clamp(2.5rem, 5vw, 4rem); }
   .shots.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .turn.side { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; column-gap: 3rem; align-items: start; }
 
@@ -312,6 +313,35 @@
     </div>
   </section>
 
+  <section class="block" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="start-title">Don't start over. Bring it all with you.</h2>
+        <p class="lede">You don't have to wait for the next warranty or school letter. Start with the ones you already have.</p>
+      </div>
+      <div class="shots four">
+          <figure><figcaption>Your paper drawer</figcaption><img src="img/start-drawer.jpg" width="640" height="763" loading="lazy" alt="Warranty cards, a pharmacy label, an insurance card, a school letter and a dentist card in a drawer"></figure>
+          <figure><figcaption>Pick the photos, check them once</figcaption><img src="img/start-check.jpg" width="640" height="892" loading="lazy" alt="One page listing six papers read from photos, each with its date, ready to save"></figure>
+          <figure><figcaption>Bring in the rest</figcaption><img src="img/start-done.jpg" width="640" height="799" loading="lazy" alt="The Bring your life in page: contacts, calendar, reminders, papers, and subscriptions and bills added"></figure>
+          <figure><figcaption>Then just ask</figcaption><img src="img/start-due.jpg" width="640" height="881" loading="lazy" alt="What's due this month? A list of four bills and renewals with their dates and prices"></figure>
+      </div>
+      <div class="three steps">
+        <div>
+          <h3>First 5 minutes</h3>
+          <ul><li>Your phone contacts</li><li>Apple Reminders, list by list</li><li>Your calendar, next to your notes</li></ul>
+        </div>
+        <div>
+          <h3>Next 10 minutes</h3>
+          <ul><li>Up to 20 photos of papers at a time</li><li>Warranties, prescriptions and insurance cards</li><li>School letters, with every date in them</li></ul>
+        </div>
+        <div>
+          <h3>Whenever you like</h3>
+          <ul><li>Subscriptions and bills, one per line</li><li>Apple Notes, after a one-time setup</li><li>Changed your mind? Undo takes a batch back out</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="everyday" aria-labelledby="everyday-title">
     <div class="wrap">
       <div class="head">
@@ -367,6 +397,17 @@
             <figure><figcaption>Before</figcaption><img src="img/warranty-before.jpg" width="480" height="678" loading="lazy" alt="A paper warranty card for a dishwasher"></figure>
             <figure><figcaption>In Intaglio</figcaption><img src="img/warranty-after.jpg" width="480" height="614" loading="lazy" alt="The dishwasher warranty in Intaglio, with its serial number and end date"></figure>
           </div>
+        </article>
+        <article class="turn wide" id="prescriptions">
+          <h3>A pharmacy label becomes a reminder for your child's medicine</h3>
+          <p>Take a photo of the label. Intaglio reads who it's for, the directions and the refill date, then suggests a time to give it. You check it before anything is set.</p>
+          <div class="shots four">
+            <figure><figcaption>Before</figcaption><img src="img/rx-label.jpg" width="640" height="743" loading="lazy" alt="A pharmacy label for Emma Cole: chew 1 tablet once daily in the evening, 30 tablets, 3 refills"></figure>
+            <figure><figcaption>In Intaglio</figcaption><img src="img/rx-card.jpg" width="640" height="755" loading="lazy" alt="The prescription saved for Emma Cole, with its directions and next refill on February 8"></figure>
+            <figure><figcaption>Check the time</figcaption><img src="img/rx-times.jpg" width="640" height="857" loading="lazy" alt="The dose reminder for Emma's medicine, suggested for 6:00 PM every day from the label"></figure>
+            <figure><figcaption>Dose and refill alerts</figcaption><img src="img/rx-alerts.jpg" width="640" height="780" loading="lazy" alt="A daily alert at 6:00 PM, and refill alerts a week and a day before February 8, none naming the medicine"></figure>
+          </div>
+          <p class="note">Alerts don't name the medicine unless you turn that on. The refill goes on your calendar with one tap. A reminder can be missed, so always follow the label.</p>
         </article>
         <article class="turn">
           <h3>A scribbled order becomes a real one</h3>
@@ -493,7 +534,7 @@
         <li><b>School papers and recipes</b><span>Permission slips with their return date, report cards and lunch balances; recipes with ingredients you can ask for.</span></li>
         <li><b>Birth and marriage certificates, emergency info</b><span>Kept private and never shown in Spotlight. Your blood type and allergies are one question away.</span></li>
         <li><b>Games and matches</b><span>Saved as events, with one tap to add them to your calendar.</span></li>
-        <li><b>Prescriptions and memberships</b><span>The medicine and pharmacy details, or the program and your member number.</span></li>
+        <li><b>Memberships</b><span>The gym, the library or a store: the program and your member number.</span></li>
         <li><b>Long documents</b><span>A syllabus or a letter is kept whole, with a short summary when you ask about it.</span></li>
       </ul>
     </div>
@@ -576,7 +617,7 @@
         </details>
         <details>
           <summary>What happens to my notes if I get a new iPhone?</summary>
-          <p>Make a backup in Intaglio first. It's one file, locked with a password you choose, holding your notes and their photos. Save it to Files or iCloud Drive, then restore it in Intaglio on the new phone. Keep the password safe: nobody can recover it, including us.</p>
+          <p>Make a backup in Intaglio first. It's one file, locked with a password you choose, holding your notes and their photos. Save it to Files or iCloud Drive, then restore it in Intaglio on the new phone. Don't rely on an iCloud backup of the phone alone: the key that unlocks your notes may not move to a different iPhone. Keep the password safe: nobody can recover it, including us.</p>
         </details>
         <details>
           <summary>Can you see my notes?</summary>
@@ -603,8 +644,8 @@
           <p>Yes, if you want it to. Say "Hey Siri, ask Intaglio" or "save a note in Intaglio", and turn on Siri &amp; Spotlight in the app to find notes by title from anywhere. It's off until you turn it on, because Apple may process Siri requests, and the note titles Siri can search, on its servers. Passwords, codes, ID and card numbers are never shared, and Intaglio still asks for Face ID before showing a note.</p>
         </details>
         <details>
-          <summary>Can I bring in my notes from Apple Notes?</summary>
-          <p>Yes. Share a single note from Notes to Intaglio, or set up the included shortcut once to send all or selected notes. Running it again skips notes you've already imported.</p>
+          <summary>Can I bring in my Apple Notes and Reminders?</summary>
+          <p>Yes. Share a single note from Notes to Intaglio, or set up the included shortcut once to send all or selected notes. Running it again skips notes you've already imported. For Apple Reminders, pick your lists in Settings, check what comes in and tap Import. It's a one-time copy of your open reminders, and nothing in the Reminders app is changed.</p>
         </details>
         <details>
           <summary>What if it puts a note in the wrong category?</summary>
