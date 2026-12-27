@@ -246,6 +246,9 @@
   @media (max-width: 480px) {
     .ways { grid-template-columns: 1fr; }
   }
+  .week { padding: 0 0 clamp(3rem, 7vw, 5.5rem); }
+  .week img { display: block; width: 100%; height: auto; border-radius: 20px; }
+  .week p { margin: 1.5rem auto 0; max-width: none; text-align: center; font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.2; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -310,6 +313,16 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="week" aria-label="A busy week">
+    <div class="wrap">
+      <picture>
+        <source media="(max-width: 640px)" srcset="img/week-phone.jpg" width="864" height="1380">
+        <img src="img/week-wide.jpg" width="2304" height="1008" alt="Four pictures side by side. Soccer at 4: a ball in front of a goal. Deliver a cake at 5: a birthday cake in an open delivery box. Trip next weekend: a family of four in a red open-top car. And all the rest: a pile of reminders for a birthday, a warranty, a subscription, medication and a vet visit.">
+      </picture>
+      <p>Intaglio keeps track of all of it.</p>
     </div>
   </section>
 
